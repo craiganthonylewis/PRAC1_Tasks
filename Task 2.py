@@ -2,6 +2,7 @@ import os
 from cryptography.hazmat.primitives import hashes, hmac
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.backends import default_backend
 
 #=============================================================================
 #HMAC: Client/Server Message Authentication = Symmetric Key 1 Shared Key 1 Padlock
@@ -13,7 +14,7 @@ def hmac_client_server_exchange():
     original_message = b"TRANSFER 500 TO ACCOUNT A"
 
     #[CLIENT]: Generate HMAC for the message
-    h = hmac.HMAC(shared_key, hashes.SHA256())
+    h = hmac.HMAC(shared_key, hashes.SHA256(), backend=default_backend())
     h.update(original_message)
     mac_tag = h.finalize()
     print(f"Client sent message: {original_message}")
