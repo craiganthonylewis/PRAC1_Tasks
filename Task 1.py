@@ -1,6 +1,7 @@
 import os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.backends import default_backend
 
 def encrypt_icecream_bmp(path, key):
 
@@ -21,7 +22,7 @@ def encrypt_icecream_bmp(path, key):
 
     #Loop through configurations, encrypt data, and save with the original header
     for filename, mode, payload in configs:
-        cipher = Cipher(algorithms.AES(key), mode)
+        cipher = Cipher(algorithms.AES(key), mode, backend=default_backend())
         ct = cipher.encryptor().update(payload) + cipher.encryptor().finalize()
         with open(filename, "wb") as f:
             f.write(header + ct)
@@ -37,7 +38,7 @@ def cbc_bitflip():
     #Pad and encrypt the message using CBC mode
     padder = padding.PKCS7(128).padder()
     padded = padder.update(plaintext) + padder.finalize()
-    cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
+    cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())
     ct = cipher.encryptor().update(padded) + cipher.encryptor().finalize()
 
     #Prepend IV so it acts as block C_0 in our bytearray
@@ -54,7 +55,7 @@ def cbc_bitflip():
     #Separate modified IV and ciphertext blocks, then decrypt
     mod_iv = bytes(full_ct[:16])
     mod_ct = bytes(full_ct[16:])
-    decryptor = Cipher(algorithms.AES(key), modes.CBC(mod_iv)).decryptor()
+    decryptor = Cipher(algorithms.AES(key), modes.CBC(mod_iv), backend=default_backend()).decryptor()
     dec_padded = decryptor.update(mod_ct) + decryptor.finalize()
 
     #Unpad and verify the modified plaintext contains the injected admin string
