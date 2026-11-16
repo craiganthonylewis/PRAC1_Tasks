@@ -12,12 +12,12 @@ class Block:
         self.hash = self.calculate_hash()
 
     def calculate_hash(self):
-        # The block's hash depends on its own data AND the previous block's hash
+        #The block's hash depends on its own data AND the previous block's hash
         block_string = f"{self.index}{self.timestamp}{self.data}{self.previous_hash}{self.nonce}"
         return hashlib.sha256(block_string.encode()).hexdigest()
 
     def mine_block(self, difficulty):
-        # Proof-of-Work: Find a hash starting with a specific number of zeros
+        #Proof of Work: Find a hash starting with a specific number of zeros
         target = "0" * difficulty
         while self.hash[:difficulty] != target:
             self.nonce += 1
@@ -28,7 +28,7 @@ class Block:
 class Blockchain:
     def __init__(self):
         self.chain = [self.create_genesis_block()]
-        self.difficulty = 4  # Requires the hash to start with "0000"
+        self.difficulty = 4  #Requires the hash to start with "0000"
 
     def create_genesis_block(self):
         return Block(0, "Genesis Block", "0")
@@ -43,11 +43,11 @@ class Blockchain:
             current_block = self.chain[i]
             previous_block = self.chain[i - 1]
 
-            # Verify the current block hasn't been tampered with directly
+            #Verify the current block hasn't been tampered with directly
             if current_block.hash != current_block.calculate_hash():
                 return False
 
-            # Verify the cryptographic link to the previous block remains intact
+            #Verify the cryptographic link to the previous block remains intact
             if current_block.previous_hash != previous_block.hash:
                 return False
         return True
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     print("\n--- INITIATING TAMPERING ATTACK ---")
     print("Attacker alters Block 1 data to: 'Log Entry: Admin Privileges Escalated'")
 
-    # The attacker changes the data in an earlier block
+    #The attacker changes the data in an earlier block
     my_blockchain.chain[1].data = "Log Entry: Admin Privileges Escalated"
 
     print(f"\nIs the blockchain valid after tampering? {my_blockchain.is_chain_valid()}")
