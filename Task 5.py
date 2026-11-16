@@ -1,3 +1,4 @@
+#This shows quantum keys are too big, compared to classical keys which are tiny. both have advantages and disadvantages shown in results..
 import time
 from kyber_py.ml_kem import ML_KEM_512
 from cryptography.hazmat.primitives.asymmetric import ec
