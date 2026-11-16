@@ -25,7 +25,7 @@ def hmac_client_server_exchange():
 
     #SERVER: Attempts to verify the MAC against the tampered message
     try:
-        h_server = hmac.HMAC(shared_key, hashes.SHA256())
+        h_server = hmac.HMAC(shared_key, hashes.SHA256(), backend=default_backend())
         h_server.update(tampered_message)
         h_server.verify(mac_tag)
         print("Server accepted the message.")
@@ -39,7 +39,7 @@ def hmac_client_server_exchange():
 def rsa_digital_signature():
     print("RSA Digital Signature Verification")
     #Generate Asymmetric Keypair (Private for signing, Public for verifying)
-    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048, backend=default_backend())
     public_key = private_key.public_key()
 
     document = b"CONFIDENTIAL: Project Passkey Architecture v1.0"
