@@ -17,7 +17,7 @@ class Block:
         return hashlib.sha256(block_string.encode()).hexdigest()
 
     def mine_block(self, difficulty):
-        #Proof of Work: Find a hash starting with a specific number of zeros
+        #Proof: Find a hash starting with a specific number of zeros
         target = "0" * difficulty
         while self.hash[:difficulty] != target:
             self.nonce += 1
@@ -54,16 +54,16 @@ class Blockchain:
 
 
 if __name__ == "__main__":
-    print("--- INITIALIZING BLOCKCHAIN ---")
+    print("INITIALIZING BLOCKCHAIN")
     my_blockchain = Blockchain()
 
-    print("\n--- MINING NEW BLOCKS (Proof of Work) ---")
+    print("\nMINING NEW BLOCKS")
     my_blockchain.add_block(Block(1, "Log Entry: User Authenticated", ""))
     my_blockchain.add_block(Block(2, "Log Entry: File Accessed", ""))
 
     print(f"\nIs the blockchain mathematically valid? {my_blockchain.is_chain_valid()}")
 
-    print("\n--- INITIATING TAMPERING ATTACK ---")
+    print("\nINITIATING TAMPERING ATTACK")
     print("Attacker alters Block 1 data to: 'Log Entry: Admin Privileges Escalated'")
 
     #The attacker changes the data in an earlier block
