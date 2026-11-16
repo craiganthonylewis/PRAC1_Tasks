@@ -9,21 +9,21 @@ from cryptography.hazmat.backends import default_backend
 #=============================================================================
 def hmac_client_server_exchange():
     print("HMAC Authentication (Client/Server)")
-    # Shared secret key known only to the Client and Server
+    #Shared secret key known only to the Client and Server
     shared_key = os.urandom(32)
     original_message = b"TRANSFER 500 TO ACCOUNT A"
 
-    #[CLIENT]: Generate HMAC for the message
+    #CLIENT: Generate HMAC for the message
     h = hmac.HMAC(shared_key, hashes.SHA256(), backend=default_backend())
     h.update(original_message)
     mac_tag = h.finalize()
     print(f"Client sent message: {original_message}")
 
-    #[ATTACKER]: Intercepts and tampers with the message in transit
+    #ATTACKER: Intercepts and tampers with the message in transit
     tampered_message = b"TRANSFER 5000 TO ACCOUNT B"
     print(f"Attacker altered message to: {tampered_message}")
 
-    #[SERVER]: Attempts to verify the MAC against the tampered message
+    #SERVER: Attempts to verify the MAC against the tampered message
     try:
         h_server = hmac.HMAC(shared_key, hashes.SHA256())
         h_server.update(tampered_message)
@@ -38,13 +38,13 @@ def hmac_client_server_exchange():
 #=====================================================================================================
 def rsa_digital_signature():
     print("RSA Digital Signature Verification")
-    # Generate Asymmetric Keypair (Private for signing, Public for verifying)
+    #Generate Asymmetric Keypair (Private for signing, Public for verifying)
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     public_key = private_key.public_key()
 
     document = b"CONFIDENTIAL: Project Passkey Architecture v1.0"
 
-    #[SENDER]: Sign the document using the private key
+    #SENDER: Sign the document using the private key
     signature = private_key.sign(
         document,
         padding.PKCS1v15(),
@@ -52,11 +52,11 @@ def rsa_digital_signature():
     )
     print(f"Sender signed document: {document}")
 
-    #[ATTACKER]: Alters the document payload
+    #ATTACKER: Alters the document payload
     tampered_document = b"CONFIDENTIAL: Project Passkey Architecture v2.0"
     print(f"Attacker altered document to: {tampered_document}")
 
-    #[RECEIVER]: Attempts to verify the signature using the public key
+    #RECEIVER: Attempts to verify the signature using the public key
     try:
         public_key.verify(
             signature,
