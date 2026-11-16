@@ -11,7 +11,7 @@ def hmac_client_server_exchange():
     print("HMAC Authentication (Client/Server)")
     #Shared secret key known only to the Client and Server
     shared_key = os.urandom(32)
-    original_message = b"TRANSFER 500 TO ACCOUNT A"
+    original_message = b"Craig Lewis ST20317192: Send 500 Aria"
 
     #CLIENT: Generate HMAC for the message
     h = hmac.HMAC(shared_key, hashes.SHA256(), backend=default_backend())
@@ -20,7 +20,7 @@ def hmac_client_server_exchange():
     print(f"Client sent message: {original_message}")
 
     #ATTACKER: Intercepts and tampers with the message in transit
-    tampered_message = b"TRANSFER 5000 TO ACCOUNT B"
+    tampered_message = b"Craig Lewis ST20317192: Send 5000 Aria"
     print(f"Attacker altered message to: {tampered_message}")
 
     #SERVER: Attempts to verify the MAC against the tampered message
