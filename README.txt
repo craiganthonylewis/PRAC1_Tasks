@@ -11,11 +11,12 @@ My Seedlabs has the python environnment as .venv[3.9.5] or later
 
 Requirements.txt:
 
-cffi==2.1.1
-cryptography==50.0.2
-kyber-py==1.2.0
-liboqs-python==0.16.0.2
-pycparser==3.12
+cffi
+cryptography
+kyber-py
+liboqs-python
+pycparser
+pip
 
 OS: Linux Ubuntu Seedlabs
 IDE: Pycharm recommended or use terminal.
