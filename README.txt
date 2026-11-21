@@ -2,7 +2,8 @@ Prac1 Applied Cryptography Tasks 1–5
 Student ID: ST20317192
 By Craig Lewis
 
-Note: Deleting the .pem, .srl, .bmp files other than icecream.bmp will generate new ones upon running the task scripts.
+Note: Deleting the .bmp files other than icecream.bmp will generate new ones upon running the task scripts.
+If you delete or the .pem or .srl or .csr files are missing from the project folder, task 3 will report missing files in terminal. Only the .bmp files generate if missing or deleted.
 
 OS: Linux Ubuntu Seedlabs
 IDE: PyCharm recommended or use terminal.
@@ -30,7 +31,7 @@ Install python 3.9 and update pip if you have not already:
 
 STEP3: Execute the tasks:
 
-Use python3 'Task X.py' to run, replace X with relevant task number (1,2,3,4,5).
+Use python3 'Task X.py' to run, replace X with relevant task number (1,2,3,4,5) e.g. python3 Task 1.py
 
 Or use PyCharm's run green triangle button (shift + F10) to show outcome in Pycharm's built-in terminal.
 
