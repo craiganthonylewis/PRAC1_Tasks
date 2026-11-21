@@ -35,4 +35,4 @@ Use python3 'Task X.py' to run, replace X with relevant task number (1,2,3,4,5) 
 
 Or use PyCharm's run green triangle button (shift + F10) to show outcome in Pycharm's built-in terminal.
 
-If finished type deactivate to end .venv session or Pycharm's stop button.
+If finished type deactivate to end .venv session or PyCharm's stop button.
