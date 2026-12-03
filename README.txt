@@ -4,7 +4,7 @@ By Craig Lewis
 
 Note:
 - Deleting the .bmp files other than icecream.bmp will generate new ones upon running the task scripts.
-- Sometimes there may be a delay if generating the .bmp files, just wait a few moments or try again.
+- If there is a delay with the tasks, just wait a few moments or try again. They do work!
 - If you delete or the .pem or .srl or .csr files are missing from the project folder, task 3 will report missing files in terminal. Only the .bmp files generate if missing or deleted.
 
 OS: Linux Ubuntu Seedlabs
